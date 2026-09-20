@@ -32,8 +32,13 @@ class Lista{
 function formularioVisible(){
 const formulario=document.querySelector("#form1");
 
-formulario.classList.
+formulario.classList.toggle("invisible");
 }
 
-const Botton1 = document.querySelector("#Button1");
-Botton1.addEventListener("click", ()=>formularioVisible);
+const formulario = document.querySelector("#form");
+formulario.addEventListener("click", (evento)=>{
+console.log(evento.toggle.textContent);
+});
+
+const button1=document.querySelector("#button1");
+button1.addEventListener("click",formularioVisible);

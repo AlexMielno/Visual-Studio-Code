@@ -78,10 +78,5 @@ button{
 }
 
 .invisible{
-  visibility: hidden;
-position: absolute;
-}
-.visible{
-    visibility: visible;
-    position: relative;
+ display:none;
 }
