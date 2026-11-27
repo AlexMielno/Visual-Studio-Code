@@ -1,0 +1,85 @@
+*{
+    box-sizing: border-box;
+}
+
+.pantalla{
+display: flex;
+justify-content: center;
+padding: 2%;
+min-height: 150px;
+}
+
+.visual{
+    min-width: 100%;
+    min-height: 100%;
+   text-align: right;
+   font-size: 300%;
+   border-radius: 10px;
+   border-color: silver;
+
+}
+
+.botonesBarraSuperior{
+    border: solid black;
+    min-height: 10%;
+}
+
+.botonesBarraIzquierda{
+   
+
+    grid-template-columns: repeat(3,1fr);
+      grid-auto-rows:35px;
+   
+}
+
+.botonesBarraDerecha{
+    
+    grid-template-columns:repeat(2, 1fr);
+    grid-auto-columns:35px;
+   
+}
+
+.botonesBarraDerecha, .botonesBarraIzquierda{
+display: grid;
+gap: 8px;
+    min-height: 10%;
+    flex: 1;
+    padding: 4px;
+}
+
+.boton{
+    font-weight: bolder;
+}
+
+.igual{
+     grid-column:span 2;
+}
+
+
+.botonesBarraInferior{
+    border: solid red;
+}
+
+
+.tamanoMinimo{
+min-height: 5vh;
+    min-width: 50%;
+    margin: 2%;
+}
+
+.laterales{
+    min-height: 10vh;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    margin:2%;
+    gap: 1%;
+}
+
+.calculadora{
+   margin: 2%;
+   border: solid black;
+
+   width: 100%;
+   height: 100%;
+}
