@@ -1,89 +1,101 @@
-let padreVigilante = document.querySelector(".calculadora");
-let digito={
-    valor:[],
-    posicion:[],
-tipo:[]
-};
+const padreVigilante = document.querySelector(".calculadora");
+const pizarra = document.querySelector(".visual");
+let pizarraOculta="";
 
+let digito = {
+  valor: [],
+  posicion: [],
+  tipo: [],
+};
+const estado = {
+  actual: 0,
+  operador: "",
+  previo: 0,
+};
 
 padreVigilante.addEventListener("click", (evento) => {
   if (evento.target.closest(".boton")) {
-    let valor=escribir(evento.target);
+    let valor = escribir(evento.target);
 
-    if (evento.target.closest(".numero")) {
-guardarNumero(digito,valor);
-
-    } else if (evento.target.closest(".operador")) {
-guardarOperador(digito,valor);
-
+    if (evento.target.closest(".numero, .operador")) {
+   
+      guardarEstado(evento.target);
+      console.log(`Estado: ${JSON.stringify( estado)}`);
     } 
-  }else if (evento.target.closest(".igual")){
-       const operacion=separar(digito)
-       console.log(JSON.stringify(operacion));
-        operar(operacion[0],operacion[2],operacion[1]);
-    }
-  
+  } else if (evento.target.closest(".igual")) {
+    
+   estado.previo= operar(estado.previo,estado.actual,estado.operador);
+  }
 });
 
-function operar(primero,segundo, operador){
-let acumulado=0;
+function operar(primero1, segundo2, operador) {
+  let acumulado = 0;
 
+  let primero=Number(primero1);
+  let segundo=Number(segundo2);
 
-
-Number(primero);
-Number(segundo);
-
-
-
-
-
-   switch (operador) {
-    case "+":{ acumulado=primero+segundo;break}
-    case "-": { acumulado=primero-segundo;break}
-    case "*": {acumulado=primero*segundo;  break}
-    case "/": {acumulado=primero/segundo;break}
-    default:console.log("Revisar");
+  switch (operador) {
+    case "+": {
+      acumulado = primero + segundo;
       break;
-   }
-primero=acumulado;
-segundo="";
-operador="";
+    }
+    case "-": {
+      acumulado = primero - segundo;
+      break;
+    }
+    case "*": {
+      acumulado = primero * segundo;
+      break;
+    }
+    case "/": {
+      acumulado = primero / segundo;
+      break;
+    }
+    default:
+      console.log("Revisar");
+      break;
+  }
+  
 
+  console.log(acumulado);
 
+  
+  pizarra.value = `${pizarra.value} = ${acumulado}`;
 
-
-
-    console.log(acumulado);
-
-let pizarra=document.querySelector(".visual");
-pizarra.value=`${pizarra.value} = ${acumulado}`
+  return acumulado;
 }
 
 function escribir(numero) {
   const visual = document.querySelector(".visual");
 
   visual.value = `${visual.value}${numero.innerHTML}`;
-
+pizarraOculta=`${pizarraOculta}${numero.textContent.trim()}`
   console.log(visual.value.length);
-return numero.innerHTML;
+  return numero.innerHTML;
 }
 
-function guardarNumero(digito,valor){
-     const visual = document.querySelector(".visual");
-digito.valor[digito.valor.length]=valor;
-digito.posicion[digito.valor.length-1]=visual.value.length;
-digito.tipo[digito.valor.length-1]="numero"
+function guardarEstado(numero){
+console.log(numero);
+const valor=numero.textContent.trim();
+if(!Number.isNaN(Number(valor))){
+estado.actual=pizarraOculta;
 
+}else{
+    console.log("antes"+estado.operador);
+    if(estado.operador===""){
+            console.log("entre dentro"&estado.operador);
+    estado.previo=estado.actual;
+    estado.actual=0;
+    estado.operador=valor;
+    pizarraOculta="";
+    }else{
+ console.log("entre segundo"&estado.operador);
 
+    estado.actual=0;
+    estado.operador=valor;
+    pizarraOculta="";
+
+    }
 }
-
-function guardarOperador(digito,valor){
-     const visual = document.querySelector(".visual");
-digito.valor[digito.valor.length]=valor;
-digito.posicion[digito.valor.length-1]=visual.value.length;
-digito.tipo[digito.valor.length-1]="operador"
-
-
-
-
+    
 }
