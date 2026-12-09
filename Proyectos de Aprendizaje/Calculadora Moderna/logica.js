@@ -1,12 +1,7 @@
 const padreVigilante = document.querySelector(".calculadora");
 const pizarra = document.querySelector(".visual");
-let pizarraOculta="";
+let pizarraOculta = "";
 
-let digito = {
-  valor: [],
-  posicion: [],
-  tipo: [],
-};
 const estado = {
   actual: 0,
   operador: "",
@@ -14,25 +9,24 @@ const estado = {
 };
 
 padreVigilante.addEventListener("click", (evento) => {
+  
   if (evento.target.closest(".boton")) {
-    let valor = escribir(evento.target);
+    const valor = escribir(evento.target);
 
-    if (evento.target.closest(".numero, .operador")) {
-   
-      guardarEstado(evento.target);
-      console.log(`Estado: ${JSON.stringify( estado)}`);
-    } 
+    if (evento.target.closest(".numero, .operador, .separadorDecimal")) {
+      guardarEstado(valor);
+      console.log(`Estado: ${JSON.stringify(estado)}`);
+    }
   } else if (evento.target.closest(".igual")) {
-    
-   estado.previo= operar(estado.previo,estado.actual,estado.operador);
+    estado.previo = operar(estado.previo, estado.actual, estado.operador);
   }
 });
 
 function operar(primero1, segundo2, operador) {
   let acumulado = 0;
 
-  let primero=Number(primero1);
-  let segundo=Number(segundo2);
+  const primero = Number(primero1);
+  const segundo = Number(segundo2);
 
   switch (operador) {
     case "+": {
@@ -55,47 +49,50 @@ function operar(primero1, segundo2, operador) {
       console.log("Revisar");
       break;
   }
-  
 
   console.log(acumulado);
 
-  
-  pizarra.value = `${pizarra.value} = ${acumulado}`;
-
+  //pizarra.value = `${pizarra.value} = ${acumulado}`; se utilizara para guardar un historial de calculos proximamente.
+  const mostrarPizarra = String(acumulado).replace(".", ",");
+  console.log("mostrar: " + mostrarPizarra);
+  limpiarPizarra(mostrarPizarra);
   return acumulado;
 }
 
 function escribir(numero) {
-  const visual = document.querySelector(".visual");
-
-  visual.value = `${visual.value}${numero.innerHTML}`;
-pizarraOculta=`${pizarraOculta}${numero.textContent.trim()}`
-  console.log(visual.value.length);
-  return numero.innerHTML;
+  const valor = numero.dataset.escritura ?? numero.textContent.trim();
+  pizarra.value = `${pizarra.value}${numero.textContent.trim()}`;
+  pizarraOculta = `${pizarraOculta}${valor}`;
+  return valor;
 }
 
-function guardarEstado(numero){
-console.log(numero);
-const valor=numero.textContent.trim();
-if(!Number.isNaN(Number(valor))){
-estado.actual=pizarraOculta;
+function guardarEstado(valor) {
+  let esNumero;
 
-}else{
-    console.log("antes"+estado.operador);
-    if(estado.operador===""){
-            console.log("entre dentro"&estado.operador);
-    estado.previo=estado.actual;
-    estado.actual=0;
-    estado.operador=valor;
-    pizarraOculta="";
-    }else{
- console.log("entre segundo"&estado.operador);
+  if (valor !== ".") {
+    esNumero = !Number.isNaN(Number(valor));
+    console.log("primero " + esNumero);
+  } else {
+    esNumero = true;
+    console.log("segundo ", esNumero);
+  }
 
-    estado.actual=0;
-    estado.operador=valor;
-    pizarraOculta="";
+  console.log(esNumero);
 
+  if (esNumero) {
+    estado.actual = pizarraOculta;
+  } else {
+    if (estado.operador === "") {
+      estado.previo = estado.actual;
     }
+
+    estado.actual = 0;
+    estado.operador = valor;
+    pizarraOculta = "";
+  }
 }
-    
+
+function limpiarPizarra(estadoPredeterminado = 0) {
+  console.log(estadoPredeterminado);
+  pizarra.value = estadoPredeterminado;
 }

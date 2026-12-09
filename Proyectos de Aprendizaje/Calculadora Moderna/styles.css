@@ -20,8 +20,10 @@ min-height: 150px;
 }
 
 .botonesBarraSuperior{
-    border: solid black;
+    display: grid;
     min-height: 10%;
+    grid-template-columns: 1fr;
+    
 }
 
 .botonesBarraIzquierda{
@@ -83,3 +85,4 @@ min-height: 5vh;
    width: 100%;
    height: 100%;
 }
+
