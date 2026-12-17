@@ -7,8 +7,10 @@ const estado = {
   operador: "",
   previo: 0,
 };
-
-padreVigilante.addEventListener("click", (evento) => {
+/**
+PRIMER VIGILANTE
+ */
+/*padreVigilante.addEventListener("click", (evento) => {
   
   if (evento.target.closest(".boton")) {
     const valor = escribir(evento.target);
@@ -20,7 +22,8 @@ padreVigilante.addEventListener("click", (evento) => {
   } else if (evento.target.closest(".igual")) {
     estado.previo = operar(estado.previo, estado.actual, estado.operador);
   }
-});
+});*/
+
 
 function operar(primero1, segundo2, operador) {
   let acumulado = 0;
@@ -55,7 +58,7 @@ function operar(primero1, segundo2, operador) {
   //pizarra.value = `${pizarra.value} = ${acumulado}`; se utilizara para guardar un historial de calculos proximamente.
   const mostrarPizarra = String(acumulado).replace(".", ",");
   console.log("mostrar: " + mostrarPizarra);
-  limpiarPizarra(mostrarPizarra);
+ reiniciarPizarra(mostrarPizarra);
   return acumulado;
 }
 
@@ -92,7 +95,16 @@ function guardarEstado(valor) {
   }
 }
 
-function limpiarPizarra(estadoPredeterminado = 0) {
-  console.log(estadoPredeterminado);
+function reiniciarPizarra(estadoPredeterminado = 0) {
+  
   pizarra.value = estadoPredeterminado;
+
+if (estadoPredeterminado===0){
+  pizarraOculta=0;
+  estado.actual= 0;
+  estado.operador= "";
+  estado.previo= 0;
+   
+}
+ 
 }
